@@ -84,3 +84,9 @@ class Deduper:
         inter = len(a.shingles & b.shingles)
         if not inter:
             return None
+        jacc = inter / len(a.shingles | b.shingles)
+        if jacc >= cfg.jaccard and a.nums == b.nums:
+            return "same", jacc
+        in_b, in_a = inter / len(b.shingles), inter / len(a.shingles)
+        if in_b >= cfg.containment and b.nums <= a.nums and len(a.shingles) > len(b.shingles):
+            return "new_inside", in_b
