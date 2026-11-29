@@ -81,3 +81,6 @@ class Deduper:
             va, vb = a.chunk.metadata.get(k), b.chunk.metadata.get(k)
             if va is not None and vb is not None and va != vb:
                 return None
+        inter = len(a.shingles & b.shingles)
+        if not inter:
+            return None
