@@ -90,3 +90,6 @@ class Deduper:
         in_b, in_a = inter / len(b.shingles), inter / len(a.shingles)
         if in_b >= cfg.containment and b.nums <= a.nums and len(a.shingles) > len(b.shingles):
             return "new_inside", in_b
+        if in_a >= cfg.containment and a.nums <= b.nums and len(b.shingles) > len(a.shingles):
+            return "kept_inside", in_a
+        return None
