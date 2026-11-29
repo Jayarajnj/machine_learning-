@@ -67,3 +67,8 @@ class Deduper:
         pr = self.cfg.db_priority
         return pr.index(db) if db in pr else len(pr)
 
+
+    def _relation(self, a: _Entry, b: _Entry):
+        """a = already kept, b = new. Returns (relation, similarity) or None.
+        relation: 'same' | 'new_inside' (b is inside a) | 'kept_inside' (a is inside b)."""
+        cfg = self.cfg
