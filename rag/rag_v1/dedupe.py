@@ -74,3 +74,10 @@ class Deduper:
         cfg = self.cfg
         if a.shingles is None or b.shingles is None:
             return None
+        same_db = a.chunk.db == b.chunk.db
+        if (same_db and not cfg.within_db) or (not same_db and not cfg.cross_db):
+            return None
+        for k in cfg.guard_keys:
+            va, vb = a.chunk.metadata.get(k), b.chunk.metadata.get(k)
+            if va is not None and vb is not None and va != vb:
+                return None
