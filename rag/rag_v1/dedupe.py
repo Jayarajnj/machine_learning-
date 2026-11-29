@@ -72,3 +72,5 @@ class Deduper:
         """a = already kept, b = new. Returns (relation, similarity) or None.
         relation: 'same' | 'new_inside' (b is inside a) | 'kept_inside' (a is inside b)."""
         cfg = self.cfg
+        if a.shingles is None or b.shingles is None:
+            return None
