@@ -26,6 +26,7 @@ _TOKEN = re.compile(r"\w+", re.UNICODE)
 
 def _tokens(text: str) -> list:
     return _TOKEN.findall((text or "").lower())
+    
 @dataclass
 class DedupeConfig:
     enabled: bool = True
