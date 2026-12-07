@@ -44,6 +44,7 @@ def _sortable(v):
 def _is_num(v) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
+
 @dataclass
 class ExpansionSpec:
     enabled: bool = True
