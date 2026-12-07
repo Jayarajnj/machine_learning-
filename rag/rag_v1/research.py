@@ -1,4 +1,3 @@
-
 # %% [markdown]
 # # Multi-DB research chat: token counting and context budgets (step 10)
 # Context limits are measured in TOKENS, not characters. A `TokenCounter` is a tiny adapter around whatever
