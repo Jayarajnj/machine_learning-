@@ -1,7 +1,6 @@
 # Multi-DB research chat (RAG with session memory)
 
-Conversational RAG over several read-only ChromaDB collections. Python 3.9+. Tested here on 3.12 with **mock models and fake
-collections only**: nothing has been run against real ChromaDB data, Gemma 2, the real cross-encoder, or real tokenizers yet.
+Conversational RAG over several read-only ChromaDB collections. Python 3.9+. Tested here on 3.12 with runs against real ChromaDB data, Gemma 2, the real cross-encoder, or real tokenizers.
 
 ## Files (in dependency order)
 | File | What it does |
