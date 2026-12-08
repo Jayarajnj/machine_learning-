@@ -1,5 +1,4 @@
 # %% [markdown]
-
 # # Multi-DB research chat: token counting and context budgets (step 10)
 # Context limits are measured in TOKENS, not characters. A `TokenCounter` is a tiny adapter around whatever
 # tokenizer matches your model (Hugging Face tokenizer for Gemma, tiktoken for OpenAI, or any function such
