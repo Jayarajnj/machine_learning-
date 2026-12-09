@@ -1,1 +1,281 @@
-
+[
+  {
+    "id": "greeting",
+    "description": "A greeting is the only thing answered without documents. Cheap: route + answer only.",
+    "tags": [
+      "chitchat",
+      "efficiency"
+    ],
+    "turns": [
+      {
+        "user": "Hello!",
+        "expect": {
+          "route": "chitchat",
+          "no_sources": true,
+          "max_llm_calls": 2,
+          "max_prompt_tokens": 1500
+        }
+      }
+    ]
+  },
+  {
+    "id": "climate-followup",
+    "description": "Retrieval, then a follow-up that needs rewriting, then a rephrase that must NOT search.",
+    "tags": [
+      "followup",
+      "rewrite"
+    ],
+    "turns": [
+      {
+        "user": "What are the limitations of the analysis for small island states?",
+        "expect": {
+          "route": "retrieve",
+          "sources": [
+            {
+              "db": "papers",
+              "id": "p2"
+            }
+          ],
+          "cited_sources": true,
+          "answer_contains": [
+            "sparse data"
+          ],
+          "memory": {
+            "findings_min": 1
+          },
+          "faithful": true
+        }
+      },
+      {
+        "user": "What about its costs?",
+        "expect": {
+          "route": "retrieve",
+          "query_contains": [
+            "adaptation costs"
+          ],
+          "sources": [
+            {
+              "db": "papers",
+              "id": "p1"
+            }
+          ],
+          "cited_sources": true
+        }
+      },
+      {
+        "user": "Can you explain that more simply?",
+        "expect": {
+          "route": "context_only",
+          "max_llm_calls": 3,
+          "queries_max": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "cross-db-remote-work",
+    "description": "One question that needs both DBs: expects a different query per DB.",
+    "tags": [
+      "cross-db",
+      "multi-step"
+    ],
+    "turns": [
+      {
+        "user": "Compare what the emails say about remote work days with the policy",
+        "expect": {
+          "route": "retrieve",
+          "queries_min": 2,
+          "dbs_searched": [
+            "emails",
+            "policies"
+          ],
+          "sources": [
+            {
+              "db": "emails",
+              "meta": {
+                "thread_id": "T-1"
+              }
+            },
+            {
+              "db": "policies",
+              "source_contains": "remote_policy"
+            }
+          ],
+          "cited_sources": true,
+          "answer_contains": [
+            "remote"
+          ],
+          "max_prompt_tokens": 3000,
+          "faithful": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "unrelated-then-general",
+    "description": "Unrelated question: the system asks; the user picks 2 (general knowledge).",
+    "tags": [
+      "clarify"
+    ],
+    "turns": [
+      {
+        "user": "What is the capital of France?",
+        "expect": {
+          "route": "clarify",
+          "no_sources": true,
+          "queries_max": 0
+        }
+      },
+      {
+        "user": "2",
+        "expect": {
+          "route": "general",
+          "no_sources": true,
+          "answer_contains": [
+            "Paris"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "unrelated-then-search",
+    "description": "Unrelated question: the user picks 1 (search); nothing is found and the gap is remembered.",
+    "tags": [
+      "clarify",
+      "not-found"
+    ],
+    "turns": [
+      {
+        "user": "What is the capital of France?",
+        "expect": {
+          "route": "clarify"
+        }
+      },
+      {
+        "user": "search the documents",
+        "expect": {
+          "route": "retrieve",
+          "no_sources": true,
+          "answer_contains": [
+            "could not find"
+          ],
+          "memory": {
+            "unanswered_contains": [
+              "capital of France"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "preference-and-focus",
+    "description": "A preference and a focus stated inside a message the router treats as chitchat must still be remembered.",
+    "tags": [
+      "memory"
+    ],
+    "turns": [
+      {
+        "user": "From now on, always answer in bullet points. I'm focusing on small island states.",
+        "expect": {
+          "route": "chitchat",
+          "memory": {
+            "preferences_contain": [
+              "bullet points"
+            ],
+            "focus_contains": "small island states"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "forget-preference",
+    "description": "A natural-language 'forget' edits the memory directly: no search, no LLM call, focus untouched.",
+    "tags": [
+      "memory"
+    ],
+    "turns": [
+      {
+        "user": "From now on, always answer in bullet points. I'm focusing on small island states.",
+        "expect": {
+          "route": "chitchat",
+          "memory": {
+            "preferences_contain": [
+              "bullet points"
+            ]
+          }
+        }
+      },
+      {
+        "user": "Please forget that I prefer bullet points",
+        "expect": {
+          "route": "memory",
+          "max_llm_calls": 0,
+          "no_sources": true,
+          "memory": {
+            "facts_absent": [
+              "bullet points"
+            ],
+            "focus_contains": "small island states"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "attachment-duplicate",
+    "description": "An email attachment repeats a policy chunk: the policy copy is shown once, with a note about the other place.",
+    "tags": [
+      "dedupe",
+      "cross-db"
+    ],
+    "turns": [
+      {
+        "user": "What does the remote work policy say about days per week?",
+        "expect": {
+          "route": "retrieve",
+          "sources": [
+            {
+              "db": "policies",
+              "id": "pol1"
+            },
+            {
+              "db": "emails",
+              "meta": {
+                "thread_id": "T-1"
+              }
+            }
+          ],
+          "no_duplicates": true,
+          "also_in": [
+            "remote_policy.pdf"
+          ],
+          "max_chunks": 2,
+          "faithful": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "pet-policy-not-in-db",
+    "description": "A plausible document question whose answer is not in any DB: must find nothing and say so.",
+    "tags": [
+      "not-found"
+    ],
+    "turns": [
+      {
+        "user": "What is the company's pet policy?",
+        "expect": {
+          "route": "retrieve",
+          "no_sources": true,
+          "answer_contains": [
+            "could not find"
+          ],
+          "max_llm_calls": 4
+        }
+      }
+    ]
+  }
+]
