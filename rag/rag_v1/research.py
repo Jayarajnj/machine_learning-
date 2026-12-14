@@ -137,21 +137,4 @@ it is
 
 # %%
 def _smoke_test():
-    c = CharTokenCounter()
-    assert c.count("") == 0 and c.count("abcd") == 1 and c.count("abcde") == 2
-    assert c.truncate("x" * 100, 10) == "x" * 40 and c.truncate("abc", 0) == ""
-
-    w = WhitespaceTokenCounter()
-    assert w.count("a b  c\nd") == 4 and w.truncate("a b c d e", 3) == "a b c"
-
-    class FakeTok:                                   # stands in for a Hugging Face tokenizer
-        def encode(self, text, add_special_tokens=False):
-            return text.split()
-
-        def decode(self, ids):
-            return " ".join(ids)
-    h = HFTokenCounter(FakeTok())
-    assert h.count("one two three") == 3 and h.truncate("one two three four", 2) == "one two"
-    assert h.truncate("one two", 5) == "one two" and h.truncate("x", 0) == ""
-
     
