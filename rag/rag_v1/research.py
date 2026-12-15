@@ -135,6 +135,5 @@ it is
 # %% [markdown]
 # ## Offline smoke test
 
-# %%
-def _smoke_test():
+
     
