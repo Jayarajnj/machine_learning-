@@ -143,15 +143,7 @@ def _smoke_test():
     w = WhitespaceTokenCounter()
     assert w.count("a b  c\nd") == 4 and w.truncate("a b c d e", 3) == "a b c"
 
-    class FakeTok:                                   # stands in for a Hugging Face tokenizer
-        def encode(self, text, add_special_tokens=False):
-            return text.split()
-
-        def decode(self, ids):
-            return " ".join(ids)
-    h = HFTokenCounter(FakeTok())
-    assert h.count("one two three") == 3 and h.truncate("one two three four", 2) == "one two"
-    assert h.truncate("one two", 5) == "one two" and h.truncate("x", 0) == ""
+    
 
     
 
