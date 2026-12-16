@@ -122,8 +122,7 @@ it is
     
 
 # %%
-def _smoke_test():
-    c = CharTokenCounter()
+
     
    
 
