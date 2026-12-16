@@ -119,20 +119,7 @@ it is
         return []
     kept: list = []
     used = 0
-    for m in reversed(messages):
-        n = counter.count(m["content"]) + per_message
-        if used + n > max_tokens:
-            if kept:
-                break
-            room = max_tokens - per_message
-            m = {**m, "content": counter.truncate(m["content"], room).rstrip() + " …"}
-            n = counter.count(m["content"]) + per_message
-        kept.append(m)
-        used += n
-    return kept[::-1]
-
-# %% [markdown]
-# ## Offline smoke test
+    
 
 # %%
 def _smoke_test():
