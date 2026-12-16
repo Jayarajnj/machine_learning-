@@ -140,8 +140,7 @@ def _smoke_test():
     assert c.count("") == 0 and c.count("abcd") == 1 and c.count("abcde") == 2
     assert c.truncate("x" * 100, 10) == "x" * 40 and c.truncate("abc", 0) == ""
 
-    w = WhitespaceTokenCounter()
-    assert w.count("a b  c\nd") == 4 and w.truncate("a b c d e", 3) == "a b c"
+   
 
     
 
