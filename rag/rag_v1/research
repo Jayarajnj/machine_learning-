@@ -106,15 +106,7 @@ class CallableTokenCounter:
 # %% [markdown]
 # ## Helpers for chat messages
 
-# %%
-def count_messages(counter, messages: list, per_message: int = 6) -> int:
-    """Tokens of a message list, including a small per-message allowance for the chat template."""
-    return sum(counter.count(m["content"]) + per_message for m in messages)
-
-
-
-
-    
+   
 
     
 
