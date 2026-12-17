@@ -116,7 +116,6 @@ def fit_messages(counter, messages: list, max_tokens: int, per_message: int = 6)
 it is
 
 
-# %%
 
     
    
