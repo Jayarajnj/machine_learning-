@@ -97,8 +97,6 @@ class CallableTokenCounter:
     def __init__(self, count_fn: Callable[[str], int], truncate_fn: Optional[Callable[[str, int], str]] = None):
         self._count, self._truncate = count_fn, truncate_fn
 
-    def count(self, text: str) -> int:
-        return self._count(text) if text else 0
 
 
 
