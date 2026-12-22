@@ -5,7 +5,6 @@
 # `Deduper` collapses near-identical chunks, within a DB and across DBs, keeping the best one and noting
 # where else the text appears (`chunk.also_in`), so provenance (e.g. the email that carried it) is not lost.
 #
-#
 # Deliberately conservative: two chunks are only "the same" when
 #   * their word 3-gram overlap is high (Jaccard >= 0.8) or one is almost entirely inside the other, AND
 #   * they contain the same numbers (a policy that says "3 days" is NOT a duplicate of one that says "2 days"), AND
