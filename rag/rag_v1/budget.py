@@ -276,7 +276,6 @@ def _smoke_test():
     assert ContextExpander(reg, specs={"mails": ExpansionSpec(enabled=False)}).expand({"mails": [hit("T-1-2")]})["mails"][0].context == ""
     assert ContextExpander(reg, enabled=False).expand({"mails": [hit("T-1-2")]})["mails"][0].context == ""
     retr = reg.get("mails")
-    original = retr.get_where
     
 
     
