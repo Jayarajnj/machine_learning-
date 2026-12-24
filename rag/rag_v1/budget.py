@@ -280,7 +280,7 @@ def _smoke_test():
     retr.get_where = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("db down"))
     assert ContextExpander(reg).expand({"mails": [hit("T-1-2")]})["mails"][0].context == ""
     retr.get_where = original
-    # a DB without grouping/ordering metadata is left alone, and the reason is logged once
+
     
     
 
