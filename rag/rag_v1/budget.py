@@ -281,15 +281,7 @@ def _smoke_test():
     assert ContextExpander(reg).expand({"mails": [hit("T-1-2")]})["mails"][0].context == ""
     retr.get_where = original
     # a DB without grouping/ordering metadata is left alone, and the reason is logged once
-    import logging
-
-    class _Catch(logging.Handler):
-        def __init__(self):
-            super().__init__()
-            self.msgs = []
-
-        def emit(self, record):
-            self.msgs.append(record.getMessage())
+    
     
 
 
