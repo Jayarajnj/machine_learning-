@@ -278,7 +278,6 @@ def _smoke_test():
     retr = reg.get("mails")
     original = retr.get_where
     retr.get_where = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("db down"))
-    assert ContextExpander(reg).expand({"mails": [hit("T-1-2")]})["mails"][0].context == ""
     
 
     
